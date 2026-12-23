@@ -137,6 +137,12 @@
 - **Regime split, middle-band bounce with band targets:** bull trades lost in the first half (54 trades, 15% win, net -18k) and won in the second (8 trades, net +4.4k). Choppy trades were positive in both halves but only 16 trades. Bear trades had a high win rate but slightly negative expectancy.
 - **Conclusion:** no regime or stop setting is stable across both halves yet.
 
+## Red-candle invalidation exit (user rule), 2 Nov to 23 Dec
+- **Rule:** band target (middle band for lower-band bounces, upper band for middle-band bounces and breakouts), stop -25%, and exit on the first red 15m HA candle after entry.
+- **Exit at the red candle's close:** no better than band targets alone for middle-band entries.
+- **Exit at the red candle's open (approximates exiting as the candle forms red):** losses drop sharply. Middle-band bounce goes from -130 to -25 per trade, and both halves are near breakeven (train -32, test -3). Breakout entries go from -150 to -48.
+- **Caveat:** the open-price exit is optimistic, since price may still rally after forming red. It is not yet a profitable rule.
+
 ## Next analysis (planned)
 - Analyse what caused the losing trades, using their entry conditions (band position, RSI slope, volume, 5m context, time of day).
 - Suggest changes to entry identification to improve the win rate. Test them across all band strikes and sessions before adopting.
