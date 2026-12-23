@@ -76,6 +76,13 @@
 - **Trades:** 2 wins were on 22 Dec (25050 PE and 25850 CE). Most losses were stops within 1–3 candles of entry.
 - **Caveat:** small sample. Not yet analysed in depth. Analysis of losing trades is the next step.
 
+## Successful user trades (validation population, 2 Nov to 23 Dec)
+- **Only winning trade found in the order history:** BUY 130 × NIFTY26DEC24900PE at 21.15 (10:15, market). SELL 65 at 26.50 (10:26:58), SELL 65 at 22.35 (10:32:53). Result +425.75.
+- **Why it worked:** the premium was in the band, the strike was about 500 points out of the money, the 5-minute went green for four candles with rising volume at 10:20–10:25, and the first half hit +25% within about 10 minutes.
+- **Entry type:** a discretionary 5-minute early entry (three green 5m candles, no lower wick on the first two), not the 15-minute rule. The 15-minute rule would not have triggered on this entry: the 10:00 candle was green and its volume was below average.
+- **Exit comparison:** the rule (+25% on the full position) would have sold all 130 lots at 26.44 on the 10:25 five-minute candle, for about +687. The actual split exit gave +425.75. The second half was sold early at 22.35, before its +25% target.
+- **Limit:** the order API only returns today's orders. Earlier trades need to be supplied from Kite's order history.
+
 ## Next analysis (planned)
 - Analyse what caused the losing trades, using their entry conditions (band position, RSI slope, volume, 5m context, time of day).
 - Suggest changes to entry identification to improve the win rate. Test them across all band strikes and sessions before adopting.
