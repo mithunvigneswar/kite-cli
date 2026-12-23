@@ -1,0 +1,40 @@
+# Framework notes and decisions
+
+## Entry rule (current)
+- **Signal candle:** the last CLOSED 15m Heikin Ashi candle is green. A lower wick on this candle is allowed.
+- **Volume:** signal candle volume is above its 20-bar average.
+- **Prior candles:** the two closed candles before the signal are red.
+- **Confirmation:** the next 15m candle is forming green. A candle with no lower wick is preferred, not required.
+- **After 14:45:** the confirmation candle's volume pace must also be at or above its 20-bar average.
+- **Trade window:** new trades 09:45 to 15:15 IST.
+- Forming candles are information only. Decisions use closed 15m candles plus the forming confirmation above.
+
+## Early signals (not entries on their own)
+- **5m 3-green with no lower wick:** discretionary early-entry candidate, decided by the user. Not an entry by itself.
+- **5m red after a green run:** early warning, labelled "NOT confirmed".
+- **RSI slope:** change in 15m RSI(14) from the candle before the signal. Rising supports the trade; falling warns early.
+- **Bollinger band width:** squeeze check is not yet in the scan. Needs a definition before use.
+
+## Stops and targets
+- **Initial stop:** -25% from entry. **Target:** +25%.
+- **Trailing (breakouts):** raise the stop to the low of the most recent closed green 15m candle, only if it is above the current stop. Order price is 0.05 to 0.10 below the trigger. Target matches its trigger.
+- **Sideways or longer trades:** keep the original stop. Sideways definition still to be agreed (proposed: index closes inside TC–BC for 3+ closed 15m candles, RSI 40–60).
+- **Trail timing lesson (23 Dec):** the stop was raised on a closed candle after the price had already fallen below the new level. The GTT fired immediately. Add a buffer: new stop must sit at least a few points below the current price.
+
+## Position sizing and expiry
+- NIFTY 65 lots per contract. Trade one position at a time.
+- Expiry rule: use the nearest listed expiry, rolled to the next one when today is in the same Monday–Sunday week as that expiry.
+
+## Trade log
+### 23 Dec 2026, NIFTY26DEC25800CE (live)
+- **Entry:** market BUY 65 at 39.95, 14:21:37. The framework's 15m signal was at the 14:00 candle, with confirmation during the 14:15 candle. Entry was about 5–6 minutes late.
+- **Stop path:** -25% stop 29.95, then trailed to 31.90 (14:15 low), then to 35.10 (14:30 low, applied after the price fell through it).
+- **Exit:** the 35.10 stop fired; manual market SELL 65 at 34.20 at 14:48:33.
+- **Result:** -373.75 on 65 lots. The original -25% stop would have been -650 if it filled at 29.95.
+- **Learning:** the trail helped against the original stop but was applied late. The entry was also late, after most of the move.
+
+## Open items
+- Backtest across 20+ sessions to measure the success ratio (not started).
+- Decide on the squeeze definition and add it to the scan.
+- Decide on the sideways definition for the stop rule.
+- Add a stop buffer rule for trailing.
