@@ -48,3 +48,8 @@ Net P&L after charges, per trade. Symbols are as exported by the broker. 65 lots
 - **Dip-buys:** trades 24 and 25 averaged down on the same strike after a failed entry.
 - **Early exits:** trade 29 (runner) was stopped at cost-basis trail, and trade 25 was exited early on a minor pullback.
 - **Winners:** several afternoon entries and both BTST trades (16, 17).
+
+## Execution log cross-check (user-supplied, 9–23 Dec)
+- All 31 trades match the execution log on quantity, price and time.
+- **Label issue:** trades 28 and 29 (23 Dec, 24900 PE) are labelled expiry 22 Dec in the execution log. The position list on 23 Dec shows NIFTY26DEC24900PE, which is the 29 Dec contract. Treat them as 29 Dec. Confirm the symbol with the broker.
+- **Trade 17** (16 Dec, buy 25100 PE at 15:31:34) is after the 15:30 close. Treat as an after-hours or cover order, not an intraday entry.
