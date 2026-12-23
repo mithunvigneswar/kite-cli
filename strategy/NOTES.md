@@ -129,6 +129,14 @@
 - **Set B (P1 + P3 + P4):** higher win rate in test (29%), but only 31 trades.
 - **Status on 23 Dec:** neither set met for the 25800 CE (14:00 signal, outside P1 and RSI 45.7) or the 25150 PE (14:45 signal, outside P1, RSI 45.3, volume 0.96x).
 
+## Band-based targets (user proposal), 2 Nov to 23 Dec
+- **Script:** strategy/backtest_bb_targets.py. Lower-band bounce targets the middle band. Middle-band bounce or breakout targets the upper band. Compared with +25%.
+- **Win rate rises a lot:** middle-band bounce with band targets 25% vs 4% with +25%. Breakout 22%.
+- **Expectancy stays negative in the first half (2–10 Dec)** for every band-target version. Average win about +920 against average loss about -320.
+- **Tighter stops (10% and 15%) don't fix it.**
+- **Regime split, middle-band bounce with band targets:** bull trades lost in the first half (54 trades, 15% win, net -18k) and won in the second (8 trades, net +4.4k). Choppy trades were positive in both halves but only 16 trades. Bear trades had a high win rate but slightly negative expectancy.
+- **Conclusion:** no regime or stop setting is stable across both halves yet.
+
 ## Next analysis (planned)
 - Analyse what caused the losing trades, using their entry conditions (band position, RSI slope, volume, 5m context, time of day).
 - Suggest changes to entry identification to improve the win rate. Test them across all band strikes and sessions before adopting.
