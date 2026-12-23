@@ -90,6 +90,11 @@
 - **T and O made no difference** in this sample.
 - **Largest net P&L** (V alone +25,329; V+P +21,897) comes from end-of-day exits with low win rates. Not reliable.
 
+## Bollinger Band conditions (base: HA + BB), 2 Nov to 23 Dec
+- **Script:** strategy/backtest_bb.py. Option 15m BB(20, 2), continuous per strike. M = reclaim of the middle band. L = recovery from the lower band. Combined with the HA rule and the V/B/O/P/T filters.
+- **Result:** BB conditions added few trades. Best with at least 5 trades: V+O+P with L, 25% win rate, 5 trades, +383. V+B+P without BB stays the best sample (25%, 11 trades, +188).
+- **Not yet implemented:** the target rule for a lower-band bounce (target = middle band). The results above use +25% for all trades.
+
 ## Next analysis (planned)
 - Analyse what caused the losing trades, using their entry conditions (band position, RSI slope, volume, 5m context, time of day).
 - Suggest changes to entry identification to improve the win rate. Test them across all band strikes and sessions before adopting.
