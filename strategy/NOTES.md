@@ -95,6 +95,13 @@
 - **Result:** BB conditions added few trades. Best with at least 5 trades: V+O+P with L, 25% win rate, 5 trades, +383. V+B+P without BB stays the best sample (25%, 11 trades, +188).
 - **Not yet implemented:** the target rule for a lower-band bounce (target = middle band). The results above use +25% for all trades.
 
+## Pullback entries on Bollinger bands (HA base), 2 Nov to 23 Dec
+- **Script:** strategy/backtest_pullback.py. LB = lower-band touch and bounce, target middle band. MB = middle-band touch and bounce, target upper band. Baseline = no band touch, +25%.
+- **Middle-band bounce (MB):** 59 trades with volume, 19% win rate, +1,689 net. Without volume, 69 trades, 16%. Best improvement over baseline (2–4%) with a usable sample.
+- **Lower-band bounce (LB):** 9% win rate on 22 trades, 7% with volume on 15 trades. Worse.
+- **Baseline without band filter and with volume:** 4% win rate on 105 trades, net +18,769. The net is driven by end-of-day exits, not targets.
+- **Win rate counts target vs stop only.** End-of-day exits are not counted in the win rate.
+
 ## Next analysis (planned)
 - Analyse what caused the losing trades, using their entry conditions (band position, RSI slope, volume, 5m context, time of day).
 - Suggest changes to entry identification to improve the win rate. Test them across all band strikes and sessions before adopting.
