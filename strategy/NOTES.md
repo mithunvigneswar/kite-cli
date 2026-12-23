@@ -102,6 +102,13 @@
 - **Baseline without band filter and with volume:** 4% win rate on 105 trades, net +18,769. The net is driven by end-of-day exits, not targets.
 - **Win rate counts target vs stop only.** End-of-day exits are not counted in the win rate.
 
+## Feature study: what separates winners from losers (HA base, 176 signals, 2 Nov to 23 Dec)
+- **Script:** strategy/study_features.py. Every qualifying signal across all 29 Dec strikes, simulated independently. Outcome counts only target vs stop: 16 wins, 110 stops, 50 end-of-day.
+- **Single features with a visible gap:** index regime bear 23% vs bull 2% and chop 0%. Index below EMA50 20% vs above 2%. Volume above average 28% vs 10%. Option RSI below 40 19% vs 8% at 40–55. Rising option RSI 15% vs 0%. Index below CPR 19% vs above 5%.
+- **Combinations:** the top ones (for example, bear regime plus option RSI below 40) have 0 wins in the training period (2 Nov to 10 Dec) and all their wins in the test period. They look like a fit to recent conditions, not a reliable filter.
+- **Only robust-looking signal so far:** volume above average. 11% in training, 44% in test, on small numbers.
+- **Data limit:** 29 Dec option history only goes back to early November, so the sample is structurally small. More edge tests need forward data logged by the scanner.
+
 ## Next analysis (planned)
 - Analyse what caused the losing trades, using their entry conditions (band position, RSI slope, volume, 5m context, time of day).
 - Suggest changes to entry identification to improve the win rate. Test them across all band strikes and sessions before adopting.
