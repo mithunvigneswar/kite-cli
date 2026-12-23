@@ -39,6 +39,13 @@
 - **Result:** -373.75 on 65 lots. The original -25% stop would have been -650 if it filled at 29.95.
 - **Learning:** the trail helped against the original stop but was applied late. The entry was also late, after most of the move.
 
+## Backtest: index proxy, 14–23 Dec 2026 (8 sessions)
+- **Method:** strategy/backtest_index.py. Runs the 15m HA rule on the NIFTY index, with futures volume as the volume check. Long = green signal after two reds, short = red after two greens. Target +25 index points, stop -15 points, one trade at a time, timeout at 15:15.
+- **Volume filter on (futures volume above 20-bar average):** 4 trades, 0 wins, 4 losses, -60 pts.
+- **Volume filter off:** 24 trades, 9 wins, 15 losses, 38% win rate, net 0 pts. Break-even win rate at 25/15 is 37.5%, so no measurable edge.
+- **Limits:** index points, not option premium. Only 8 sessions. Option history for expired strikes is not available from the instrument master, so this can't yet test the option rules.
+- **Next:** extend the sample to 20+ sessions before any rule change. Don't tune to single trades.
+
 ## Open items
 - Backtest across 20+ sessions to measure the success ratio (not started).
 - Decide on the squeeze definition and add it to the scan.
