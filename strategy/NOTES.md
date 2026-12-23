@@ -119,6 +119,16 @@
   - Bear regime + mid window: 12% overall, 5% train, 22% test. Weaker in the training half.
 - **Caveat:** signals overlap across strikes at the same time and are simulated independently, so the samples are not independent. Confirm forward before adopting any rule.
 
+## Pre-condition checklist (deterministic)
+- **Script:** strategy/preconditions.py. Checks the latest HA signal on a strike's 15m candles against:
+  - P1 time 11:00–13:30 on the signal candle.
+  - P2 option RSI(14) below 40.
+  - P3 put side.
+  - P4 volume above the 20-bar average.
+- **Set A (P1 + P2):** largest sample that held in both periods.
+- **Set B (P1 + P3 + P4):** higher win rate in test (29%), but only 31 trades.
+- **Status on 23 Dec:** neither set met for the 25800 CE (14:00 signal, outside P1 and RSI 45.7) or the 25150 PE (14:45 signal, outside P1, RSI 45.3, volume 0.96x).
+
 ## Next analysis (planned)
 - Analyse what caused the losing trades, using their entry conditions (band position, RSI slope, volume, 5m context, time of day).
 - Suggest changes to entry identification to improve the win rate. Test them across all band strikes and sessions before adopting.
