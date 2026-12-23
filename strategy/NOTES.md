@@ -83,6 +83,13 @@
 - **Exit comparison:** the rule (+25% on the full position) would have sold all 130 lots at 26.44 on the 10:25 five-minute candle, for about +687. The actual split exit gave +425.75. The second half was sold early at 22.35, before its +25% target.
 - **Limit:** the order API only returns today's orders. Earlier trades need to be supplied from Kite's order history.
 
+## Condition ablation, all 29 Dec strikes, 2 Nov to 23 Dec
+- **Script:** strategy/backtest_ablation.py. Tests all 32 combinations of: V volume above 20-bar average, B premium 20–40, O 200-point OTM, P two red candles before the signal, T time window. Confirmation always required. Win rate counts target vs stop only.
+- **Best win rate:** V+B+P (and with O): 25%, 2 wins / 6 losses, +188. Only 11 trades.
+- **Volume and the two-red-candle condition matter most.** B+P 13% win rate; V+B+P 25%.
+- **T and O made no difference** in this sample.
+- **Largest net P&L** (V alone +25,329; V+P +21,897) comes from end-of-day exits with low win rates. Not reliable.
+
 ## Next analysis (planned)
 - Analyse what caused the losing trades, using their entry conditions (band position, RSI slope, volume, 5m context, time of day).
 - Suggest changes to entry identification to improve the win rate. Test them across all band strikes and sessions before adopting.
