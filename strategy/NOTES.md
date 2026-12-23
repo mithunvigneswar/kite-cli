@@ -167,6 +167,15 @@
 - **Trailing to the low of the candle before last (PREV):** worse than fixed for the base set (+54), and still below fixed for the lower-band set (+255 vs +460).
 - **Conclusion:** the early red exit already protects the trade. Trailing on 5m lows gets stopped on noise. Keep the stop fixed at the last-red low.
 
+## Simplification ablation (5m exits, profit-based wins, 2 Nov to 23 Dec)
+- **Script:** strategy/backtest_simplify.py. Fixed stop at the last-red 15m low, red exit at the 5m open, band targets (middle for lower-band bounces, upper for middle-band bounces and breakouts).
+- **Volume filter:** removing it improves results. With volume: +163 per trade (test -0). Without: +208 (test +212).
+- **Time window:** no effect on the results, so it's redundant.
+- **Prior two 15m red candles:** removing it improves results, +317 per trade with no HA conditions at all versus +208 with them.
+- **Confirmation candle green:** removing it adds more trades (280 vs 153). The stronger result comes from having no HA conditions at all.
+- **Best simplified set:** a 15m band event (lower-band bounce, middle-band bounce or breakout) on a green HA signal candle, with the band target, fixed stop at the last-red low, and the early red exit. 304 trades, 60% profitable, +317 per trade (train +322, test +304).
+- **Caveat:** entry is at the close of the next 15m candle, not during the signal candle, so the real fill may differ.
+
 ## Next analysis (planned)
 - Analyse what caused the losing trades, using their entry conditions (band position, RSI slope, volume, 5m context, time of day).
 - Suggest changes to entry identification to improve the win rate. Test them across all band strikes and sessions before adopting.
