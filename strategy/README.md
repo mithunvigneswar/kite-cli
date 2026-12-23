@@ -17,3 +17,8 @@ Scripts and prompts for the 15-minute Heikin Ashi entry framework on NIFTY 50 op
 - `NOTES.md`: rules, decisions and trade log.
 
 Read-only. Order and GTT changes are made only by hand after confirmation.
+
+## GitHub account
+- Use the personal account **mithunvigneswar** for this framework and its fork: `https://github.com/mithunvigneswar/kite-cli`.
+- Branch: `strategy-framework`, pushed to the `personal` remote. `origin` is the upstream `zerodha/kite-cli`, not this work.
+- Before pushing, check the active account: `gh auth status` should show `mithunvigneswar` as active. Switch with `gh auth switch -h github.com -u mithunvigneswar`.

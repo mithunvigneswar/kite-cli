@@ -38,3 +38,8 @@
 - Decide on the squeeze definition and add it to the scan.
 - Decide on the sideways definition for the stop rule.
 - Add a stop buffer rule for trailing.
+
+## Repository and account
+- **Personal GitHub account:** mithunvigneswar. The fork is https://github.com/mithunvigneswar/kite-cli.
+- **Work branch:** strategy-framework, pushed to the `personal` remote.
+- **Upstream:** zerodha/kite-cli stays as `origin`; do not push framework changes there.
