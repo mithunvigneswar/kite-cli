@@ -21,6 +21,12 @@
 - **Sideways or longer trades:** keep the original stop. Sideways definition still to be agreed (proposed: index closes inside TC–BC for 3+ closed 15m candles, RSI 40–60).
 - **Trail timing lesson (23 Dec):** the stop was raised on a closed candle after the price had already fallen below the new level. The GTT fired immediately. Add a buffer: new stop must sit at least a few points below the current price.
 
+## Band-based targets (23 Dec, user rule)
+- **Bounce off the lower band:** target is the middle band (15-minute Bollinger 20, 2). Do not hold for the upper band on a bounce trade.
+- **Lower-band crossing into the upper band:** the trade can run to the upper band.
+- **Bounce off the middle band:** the middle band is support, so enter only on a closed candle that holds above it.
+- Middle band as resistance: a long entered below the middle band takes partial profit at the middle band and trails the rest.
+
 ## Position sizing and expiry
 - NIFTY 65 lots per contract. Trade one position at a time.
 - Expiry rule: use the nearest listed expiry, rolled to the next one when today is in the same Monday–Sunday week as that expiry.
