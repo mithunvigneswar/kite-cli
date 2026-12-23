@@ -46,6 +46,20 @@
 - **Limits:** index points, not option premium. Only 8 sessions. Option history for expired strikes is not available from the instrument master, so this can't yet test the option rules.
 - **Next:** extend the sample to 20+ sessions before any rule change. Don't tune to single trades.
 
+## Option backtest: 29 Dec expiry strikes, 2 Nov to 23 Dec 2026
+- **Data window:** 15-minute option candles from early November through the 15:15 candle on 23 Dec (34–37 sessions per strike). The 15:30 candle is not in the data.
+- **Method:** strategy/backtest_option.py. Rule entry at the close of the green confirmation candle, stop -25%, target +25%, trail to the low of each closed green candle, EOD 15:15, one trade at a time.
+- **Results, 65 lots:**
+  - 25800 CE: 2 trades, 1 target (+604, 22 Dec), 1 stop (-718, 23 Dec). Net -114.
+  - 25900 CE: 1 trade, target (+390, 22 Dec).
+  - 25150 PE: 1 trade, stop (-670, 23 Dec).
+  - 25100 PE: 1 trade, stop (-535, 23 Dec).
+- **Your 23 Dec orders against the rule:**
+  - 25900 CE, bought 20.00 at 12:46, stopped at 17.00 (-195). The rule gave no signal for this entry.
+  - 25800 CE, bought 39.95 at 14:21, sold 34.20 (-374). The rule enters at 46.15 (14:15 close), so its loss is larger (-718) even with the same trail exit at 35.10.
+- **Limit:** the rule's entry at the candle close is later than a live entry during the candle. That cost about 6 points on the 25800 CE.
+- **Sample:** only 5 trades across 4 strikes. Too few to judge; widen to all band strikes before any rule change.
+
 ## Open items
 - Backtest across 20+ sessions to measure the success ratio (not started).
 - Decide on the squeeze definition and add it to the scan.
