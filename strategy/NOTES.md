@@ -70,6 +70,12 @@
 - The option backtest (`backtest_option.py`) follows this rule.
 - The index backtest (`backtest_index.py`) used index points (+25 / -15). Those results are provisional and not comparable. Redo them in percentage terms if the index test is used again.
 
+## Rule backtest across all 29 Dec strikes, 2 Nov to 23 Dec 2026
+- **Script:** strategy/backtest_rules.py. Applies the 15m HA rule, 20–40 band, 200-point OTM filter at the signal time, +25% / -25% of entry with trailing, one position at a time, entries no later than 15:15.
+- **Result:** 11 trades. Targets 2, stops 6, end-of-day 3. Win rate 25% of decided trades. Net +188 on 65 lots. Average win +546, average loss -172.
+- **Trades:** 2 wins were on 22 Dec (25050 PE and 25850 CE). Most losses were stops within 1–3 candles of entry.
+- **Caveat:** small sample. Not yet analysed in depth. Analysis of losing trades is the next step.
+
 ## Next analysis (planned)
 - Analyse what caused the losing trades, using their entry conditions (band position, RSI slope, volume, 5m context, time of day).
 - Suggest changes to entry identification to improve the win rate. Test them across all band strikes and sessions before adopting.
