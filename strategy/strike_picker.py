@@ -3,7 +3,7 @@
 Usage:
   python3 -I strike_picker.py [--min 20] [--max 40] [--type CE|PE|both]
                               [--window 1000] [--expiry YYYY-MM-DD]
-                              [--instruments strategy/nfo_all.json]
+                              [--instruments /tmp/kite-ind/nfo_all.json]
 
 --window: only strikes within +/- this many points of spot (default 1000).
 --expiry: defaults by rule: nearest listed expiry, rolled to the next one if today is in the same Mon-Sun week as that expiry.
@@ -46,11 +46,12 @@ def main():
     p.add_argument("--max", type=float, default=40.0)
     p.add_argument("--type", default="both", choices=["CE", "PE", "both"])
     p.add_argument("--window", type=float, default=1000.0)
+    p.add_argument("--min-otm", type=float, default=200.0, help="Minimum points out of the money (CE above spot, PE below spot)")
     p.add_argument("--expiry")
     p.add_argument("--use-same-week", action="store_true",
                    help="Do not roll: keep the nearest listed expiry even if today is in its week")
     p.add_argument("--today", help="YYYY-MM-DD override for testing the roll rule")
-    p.add_argument("--instruments", default=os.path.join(os.path.dirname(os.path.abspath(__file__)), "nfo_all.json"))
+    p.add_argument("--instruments", default="/tmp/kite-ind/nfo_all.json")
     a = p.parse_args()
 
     recs = json.load(open(a.instruments))
@@ -66,6 +67,7 @@ def main():
     spot = ltp(["NSE:NIFTY 50"])
     spot_px = list(spot.values())[0]
     opts = [r for r in opts if abs(r["strike"] - spot_px) <= a.window]
+    opts = [r for r in opts if (r["instrument_type"] == "CE" and r["strike"] >= spot_px + a.min_otm) or (r["instrument_type"] == "PE" and r["strike"] <= spot_px - a.min_otm)]
 
     prices = ltp([f"NFO:{r['tradingsymbol']}" for r in opts])
     rows = []

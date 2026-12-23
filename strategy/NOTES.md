@@ -27,6 +27,11 @@
 - **Bounce off the middle band:** the middle band is support, so enter only on a closed candle that holds above it.
 - Middle band as resistance: a long entered below the middle band takes partial profit at the middle band and trails the rest.
 
+## Strike selection (user rule, 23 Dec)
+- **Out-of-the-money filter:** 200 points minimum. CE strikes must be at least 200 points above spot, PE strikes at least 200 points below spot.
+- Applied in `strike_picker.py` and `entry_scan.py` via `--min-otm` (default 200).
+- Reason: avoid high-premium strikes close to ITM. Premium band 20–40 still applies.
+
 ## Position sizing and expiry
 - NIFTY 65 lots per contract. Trade one position at a time.
 - Expiry rule: use the nearest listed expiry, rolled to the next one when today is in the same Monday–Sunday week as that expiry.

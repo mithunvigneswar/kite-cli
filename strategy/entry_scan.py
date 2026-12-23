@@ -122,6 +122,7 @@ def main():
     p.add_argument("--min", type=float, default=20.0)
     p.add_argument("--max", type=float, default=40.0)
     p.add_argument("--window", type=float, default=1000.0)
+    p.add_argument("--min-otm", type=float, default=200.0)
     a = p.parse_args()
     sp = load_picker()
     now = datetime.datetime.now().astimezone()
@@ -132,6 +133,7 @@ def main():
     expiry = sp.pick_expiry({r["expiry"] for r in opts}, now.date())
     spot = list(sp.ltp(["NSE:NIFTY 50"]).values())[0]
     band = [r for r in opts if r["expiry"] == expiry and abs(r["strike"] - spot) <= a.window]
+    band = [r for r in band if (r["instrument_type"] == "CE" and r["strike"] >= spot + a.min_otm) or (r["instrument_type"] == "PE" and r["strike"] <= spot - a.min_otm)]
     prices = sp.ltp([f"NFO:{r['tradingsymbol']}" for r in band])
     cands = []
     for r in band:
