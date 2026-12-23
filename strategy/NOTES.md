@@ -65,6 +65,15 @@
 - **Limit:** the rule's entry at the candle close is later than a live entry during the candle. That cost about 6 points on the 25800 CE.
 - **Sample:** only 5 trades across 4 strikes. Too few to judge; widen to all band strikes before any rule change.
 
+## Targets and stops: percentage rule
+- **Target and stop are percentages of the entry price:** +25% target, -25% stop. Not points.
+- The option backtest (`backtest_option.py`) follows this rule.
+- The index backtest (`backtest_index.py`) used index points (+25 / -15). Those results are provisional and not comparable. Redo them in percentage terms if the index test is used again.
+
+## Next analysis (planned)
+- Analyse what caused the losing trades, using their entry conditions (band position, RSI slope, volume, 5m context, time of day).
+- Suggest changes to entry identification to improve the win rate. Test them across all band strikes and sessions before adopting.
+
 ## Open items
 - Backtest across 20+ sessions to measure the success ratio (not started).
 - Decide on the squeeze definition and add it to the scan.
