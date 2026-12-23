@@ -50,7 +50,7 @@ def signals(kind):
     for c in out:
         if c[0] not in best: best[c[0]]=c
     return sorted(best.values(),key=lambda c:c[0])
-def trade(sig_rec, stop_mode, red_mode):
+def trade(sig_rec, stop_mode, red_mode, trail="NONE"):
     tkey,sym,day,i=sig_rec
     rows,h,bbs=D15[(sym,day)]
     e=i+1
@@ -66,7 +66,7 @@ def trade(sig_rec, stop_mode, red_mode):
     r5,h5=D5.get((sym,day),([],[]))
     start=[j for j,r in enumerate(r5) if r[0][:16]>=rows[e][0][:16]]
     if not start: return None
-    reds=0; exit_px=None; reason="EOD"
+    reds=0; exit_px=None; reason="EOD"; s0=start[0]
     for j in start:
         cur=r5[j]
         if cur[0][11:16]>"15:15": break
@@ -77,23 +77,35 @@ def trade(sig_rec, stop_mode, red_mode):
             reds+=1
             if (red_mode=="OPEN" and reds==1) or (red_mode=="MID" and reds==2):
                 reason,exit_px="RED",cur[1]; break
+        # trailing: stop moves up to the low of the last closed candle (LAST) or the one before it (PREV)
+        if trail=="LAST": stop=max(stop,cur[3])
+        elif trail=="PREV" and j-1>=s0: stop=max(stop,r5[j-1][3])
     if exit_px is None:
         last=[r for r in r5 if r[0][11:16]<="15:15"]
         exit_px=last[-1][4] if last else entry
     return (day,tkey,reason,(exit_px-entry)*LOT)
-def run(sig,stop_mode,red_mode):
+def run(sig,stop_mode,red_mode,trail="NONE"):
     out=[]; busy=""
     for s in sig:
         if s[0]<=busy: continue
-        t=trade(s,stop_mode,red_mode)
+        t=trade(s,stop_mode,red_mode,trail)
         if t is None: continue
         out.append(t); busy=t[1]
     return out
 def st(tr):
     if not tr: return "n=0"
-    n=len(tr); w=sum(1 for r in tr if r[2]=="TARGET")
-    return f"n={n:<4} win%={w/n*100:5.1f} exp={sum(r[3] for r in tr)/n:+6.0f} net={sum(r[3] for r in tr):+8.0f}"
-if __name__=="__main__":
+    n=len(tr); w=sum(1 for r in tr if r[3]>0)
+    return f"n={n:<4} profit%={w/n*100:5.1f} exp={sum(r[3] for r in tr)/n:+6.0f} net={sum(r[3] for r in tr):+8.0f}"
+if __name__=="__main__" and os.environ.get("TRAILRUN"):
+    for kind in ["LB","BASE"]:
+        sig=signals(kind)
+        for stop in ["SIG","LRED"]:
+            for red in ["NONE","OPEN"]:
+                for tr_ in ["NONE","LAST","PREV"]:
+                    tr=run(sig,stop,red,tr_)
+                    t1=[r for r in tr if r[0]<="2026-12-10"]; t2=[r for r in tr if r[0]>"2026-12-10"]
+                    print(f"{kind:<5} stop={stop:<5} red={red:<5} trail={tr_:<5} | {st(tr)} | train {st(t1)} | test {st(t2)}")
+if __name__=="__main__" and not os.environ.get("TRAILRUN"):
     print("entry stop  red-exit | all | train | test")
     for kind in ["MB","BRK","LB","BASE"]:
         sig=signals(kind)

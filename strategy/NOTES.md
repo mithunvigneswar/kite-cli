@@ -159,6 +159,14 @@
 - **Conclusion:** exiting at the open of the first red 5m candle works. Waiting until the second red 5m candle is worse than having no red exit at all.
 - **Caveats:** no costs, fixed stop with no trailing. Lower-band sample is small.
 
+## Profit-based win rate and trailing stop (5m path, middle-band target, 2 Nov to 23 Dec)
+- **Win = profitable trade** (not target hit). Red exits count as trades, scored by their P&L.
+- **Best base set:** LRED stop, red exit at 5m open, fixed stop: 47.5% profitable, +84 per trade, n=217 (train +71, test +111).
+- **Lower-band bounce, same set:** 58% profitable, +460 per trade, n=19 (train +427, test +531).
+- **Trailing to the low of the last closed 5m candle (LAST):** worse in almost every case. Base falls to -30 per trade, and the profitable share drops.
+- **Trailing to the low of the candle before last (PREV):** worse than fixed for the base set (+54), and still below fixed for the lower-band set (+255 vs +460).
+- **Conclusion:** the early red exit already protects the trade. Trailing on 5m lows gets stopped on noise. Keep the stop fixed at the last-red low.
+
 ## Next analysis (planned)
 - Analyse what caused the losing trades, using their entry conditions (band position, RSI slope, volume, 5m context, time of day).
 - Suggest changes to entry identification to improve the win rate. Test them across all band strikes and sessions before adopting.
