@@ -109,6 +109,16 @@
 - **Only robust-looking signal so far:** volume above average. 11% in training, 44% in test, on small numbers.
 - **Data limit:** 29 Dec option history only goes back to early November, so the sample is structurally small. More edge tests need forward data logged by the scanner.
 
+## Feature study rerun: all HA signals (no premium or OTM filter), 2 Nov to 23 Dec
+- **Correction:** the 20–40 band and the 200-point OTM rule were strike-selection filters, not strategy parameters. The signal set now includes every HA-qualifying signal, with premium band and OTM distance as features only.
+- **Sample:** 4,586 signals, 3,636 decided. Base win rate (target vs stop) 5.2%.
+- **Strongest single features:** mid-session window 11:00–13:30 at 8.3% (am 2.6%, pm 0.3%). Option RSI below 40 at 9.4% (40–55 at 4.0%). PE at 6.0% vs CE at 4.5%. Bear regime 8.4%. Index below EMA50 7.5%. Premium 20–40 at 12.7%, under 20 at 15.5%, over 40 at 4.6%.
+- **Combinations with a train (2–10 Dec) and test (11–23 Dec) split:**
+  - Mid window + PE + volume above average: 17% overall, 14% train (115 trades), 29% test (31 trades).
+  - Option RSI below 40 + mid window: 14% overall, 11% train (377 trades), 24% test (135 trades). Largest sample that holds in both halves.
+  - Bear regime + mid window: 12% overall, 5% train, 22% test. Weaker in the training half.
+- **Caveat:** signals overlap across strikes at the same time and are simulated independently, so the samples are not independent. Confirm forward before adopting any rule.
+
 ## Next analysis (planned)
 - Analyse what caused the losing trades, using their entry conditions (band position, RSI slope, volume, 5m context, time of day).
 - Suggest changes to entry identification to improve the win rate. Test them across all band strikes and sessions before adopting.

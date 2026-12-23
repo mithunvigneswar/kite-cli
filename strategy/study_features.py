@@ -1,6 +1,6 @@
 """Build one row per signal (all 29 Dec strikes, Nov 2 to Dec 23) with features and outcome.
-Signal (HA base): signal candle HA green, two prior closed HA red, next candle HA green (entry at its close),
-signal time 09:45-15:15, signal close premium 20-40, out of the money >= 200 points at signal time.
+Signal (HA base only): signal candle HA green, two prior closed HA red, next candle HA green (entry at its close),
+signal time 09:45-15:15. Premium band and OTM distance are features, not filters.
 Outcome: +25% target / -25% stop of entry, trailing stop to closed green candle lows, EOD at 15:15 close.
 Each signal simulated independently (overlaps allowed) so the sample is larger.
 Writes signals.json.
@@ -67,13 +67,11 @@ for sym,info in strikes.items():
             if g(k-1) or g(k-2): continue
             if not ("09:45"<=t<="15:15"): continue
             sig_close=rows[k][4]
-            if not (20.0<=sig_close<=40.0): continue
             key=rows[k][0][:16]
             sp=idx_close.get(key)
             if sp is None: continue
             kk=info["strike"]
-            if info["type"]=="CE" and not (kk>=sp+OTM): continue
-            if info["type"]=="PE" and not (kk<=sp-OTM): continue
+            dist=(kk-sp) if info["type"]=="CE" else (sp-kk)  # positive = OTM
             # features
             fi=ids[k]
             avg=sum(v[max(0,k-19):k+1])/len(v[max(0,k-19):k+1])
@@ -89,9 +87,9 @@ for sym,info in strikes.items():
                "bb_touch_mid": bool(b and rows[k][3]<=b[1]),
                "bb_touch_lower": bool(b and rows[k][3]<=b[2]),
                "bb_width_pct": ((b[0]-b[2])/b[1]*100) if b else None,
-               "body_ratio":body,"lower_wick_ratio":lw,
+               "body_ratio":body,"premium_sig":sig_close,"otm_points":dist,"lower_wick_ratio":lw,
                "prior_green_count": 0,
-               "time_bucket": "am" if t<"11:00" else ("mid" if t<"13:30" else "pm")}
+               "time_bucket": "am" if t<"11:00" else ("mid" if t<"13:30" else "pm"),"premium_band":("20-40" if 20<=sig_close<=40 else ("<20" if sig_close<20 else ">40")),"otm_bucket":("<200" if dist<200 else ("200-400" if dist<400 else ">=400"))}
             # index context at signal candle
             ie=irsi.get(key)
             if ie: 
