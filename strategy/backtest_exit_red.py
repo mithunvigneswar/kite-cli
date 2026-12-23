@@ -55,7 +55,12 @@ def run(sig, stop_mode, exit_mode):
         rows,h,bbs=data[(sym,day)]
         if rows[e][0][11:16]>"15:15": continue
         entry=rows[e][4]
-        stop=entry*0.75 if stop_mode=="SLP" else rows[e-1][3]
+        if stop_mode=="SLP": stop=entry*0.75
+        elif stop_mode=="SIG": stop=rows[e-1][3]
+        else:  # LRED: low of the last red HA candle before the signal candle
+            k=e-2
+            while k>0 and h[k]["c"]>h[k]["o"]: k-=1
+            stop=rows[k][3] if k>=0 else rows[e-1][3]
         target=entry*1.25
         if exit_mode.startswith("BAND") and tgt and bbs[e] is not None:
             bt=bbs[e][1] if tgt=="mid" else bbs[e][0]
@@ -84,7 +89,7 @@ cache["BASE"]=[c for c in signals("MB")+signals("BRK")+signals("LB")]
 for entry_kind in ["MB","BRK","LB"]:
     sig=cache[entry_kind]
     print(f"== entries: {entry_kind} ({len(sig)} signals)")
-    for stop_mode in ["SLP"]:
+    for stop_mode in ["SIG","LRED"]:
         for exit_mode in ["BAND","BAND+RED","BAND+REDOPEN"]:
             tr=run(sig,stop_mode,exit_mode)
             tr1=[x for x in tr if x[0]<="2026-12-10"]; tr2=[x for x in tr if x[0]>"2026-12-10"]

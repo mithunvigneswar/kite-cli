@@ -143,6 +143,14 @@
 - **Exit at the red candle's open (approximates exiting as the candle forms red):** losses drop sharply. Middle-band bounce goes from -130 to -25 per trade, and both halves are near breakeven (train -32, test -3). Breakout entries go from -150 to -48.
 - **Caveat:** the open-price exit is optimistic, since price may still rally after forming red. It is not yet a profitable rule.
 
+## Full exit set: band target + stop choice + red invalidation (2 Nov to 23 Dec)
+- **Rule tested:** target = middle band (lower-band bounce) or upper band (middle-band bounce or breakout). Stop = low of the signal candle (SIG), or low of the last red HA candle before the signal (LRED). Exit at the open of the first red HA candle after entry (REDOPEN), which is optimistic.
+- **Middle-band bounce:** SIG +89 per trade (train +118, test +7). LRED +93 (train +116, test +29). LRED slightly better on the test half.
+- **Breakout:** SIG +17 (train +31, test -26). LRED +15 (train +18, test +5).
+- **Lower-band bounce (23 trades):** SIG +389 (train +400, test +359). LRED +419 (train +440, test +359).
+- **Stops without the red exit** lose heavily on all entries (SIG and LRED).
+- **Caveats:** REDOPEN assumes an exit at the open of the red candle, which is optimistic. The win rate counts band-target versus stop only. Differences between SIG and LRED are small and not significant.
+
 ## Next analysis (planned)
 - Analyse what caused the losing trades, using their entry conditions (band position, RSI slope, volume, 5m context, time of day).
 - Suggest changes to entry identification to improve the win rate. Test them across all band strikes and sessions before adopting.
