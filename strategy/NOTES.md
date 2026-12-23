@@ -151,6 +151,14 @@
 - **Stops without the red exit** lose heavily on all entries (SIG and LRED).
 - **Caveats:** REDOPEN assumes an exit at the open of the red candle, which is optimistic. The win rate counts band-target versus stop only. Differences between SIG and LRED are small and not significant.
 
+## Red-candle timing with middle-band target (5m path), 2 Nov to 23 Dec
+- **Script:** strategy/backtest_red_timing.py. Target = middle band. Red exits count as stops. Red detected on 5m HA candles after entry.
+- **Middle-band target is only valid for lower-band bounces.** For middle-band bounces and breakouts the middle band is below the entry, so the target is skipped (only 11–15 trades were eligible).
+- **Lower-band bounce, LRED stop:** red at open +460 per trade (train +427, test +531, n=19). Red mid-candle -50 (train -109, test +77). No red exit +87.
+- **All HA signals (base), LRED stop:** red at open +84 (train +71, test +111, n=217). Red mid-candle -198. No red exit -92.
+- **Conclusion:** exiting at the open of the first red 5m candle works. Waiting until the second red 5m candle is worse than having no red exit at all.
+- **Caveats:** no costs, fixed stop with no trailing. Lower-band sample is small.
+
 ## Next analysis (planned)
 - Analyse what caused the losing trades, using their entry conditions (band position, RSI slope, volume, 5m context, time of day).
 - Suggest changes to entry identification to improve the win rate. Test them across all band strikes and sessions before adopting.
