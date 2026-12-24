@@ -190,3 +190,25 @@
 - **Personal GitHub account:** mithunvigneswar. The fork is https://github.com/mithunvigneswar/kite-cli.
 - **Work branch:** strategy-framework, pushed to the `personal` remote.
 - **Upstream:** zerodha/kite-cli stays as `origin`; do not push framework changes there.
+
+
+## CORRECTION: backtest bugs fixed (supersedes the simplification results above)
+- **Bug 1:** signals were de-duplicated by timestamp only, so one strike was picked per 15m bar by JSON order rather than per strike.
+- **Bug 2:** the no-overlap check compared the next signal with the previous *signal* time, not its *exit* time. Overlapping trades were counted as separate trades.
+- **Fixed in** strategy/backtest_simplify_v2.py (one signal per timestamp and strike; next trade only after the previous exit).
+- **Corrected results (2 Nov to 23 Dec, profit-based win, fixed stop at last red 15m low, red exit at 5m open, band targets):**
+
+| Entry | Components | n | Profitable | Expectancy/trade | Train | Test |
+|---|---|---|---|---|---|---|
+| ANY | PCT (full) | 154 | 42.9% | -186 | -311 | -40 |
+| ANY | none | 301 | 42.2% | -187 | -250 | -53 |
+| ANY | C only | 285 | 40.4% | -213 | -284 | -54 |
+| ANY | P only | 157 | 42.7% | -180 | -304 | -37 |
+| ANY | PCVT | 112 | 46.4% | -142 | -252 | +21 |
+| LB | PCT | 20 | 65.0% | +351 | +414 | +205 |
+| MB | PCT | 138 | 41.3% | -259 | -415 | -88 |
+| BRK | PCT | 104 | 45.2% | -230 | -463 | +191 |
+
+- **Conclusion:** the earlier positive expectancy for the simplified set does not hold after fixing the bugs. Before costs, every combined entry type loses money. Only lower-band bounces are positive, and that's 20 trades.
+- **Remaining caveat:** when several strikes fire on the same bar, the lowest strike symbol is still taken. That's deterministic but arbitrary.
+- **Earlier recommendations are withdrawn:** do not adopt the simplified set. The earlier conclusion that removing the prior-red and confirmation conditions improves results is withdrawn too.
